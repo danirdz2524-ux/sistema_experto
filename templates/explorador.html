@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold text-green-dark"><i class="bi bi-search"></i> Explorador de Datos</h2>
+        <p class="text-muted">Análisis exploratorio del dataset Iris (Fisher, 1936)</p>
+    </div>
+</div>
+
+<!-- Info General -->
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-green-dark">{{ info.num_registros }}</h3>
+                <small class="text-muted">Registros</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-green-dark">{{ info.num_columnas }}</h3>
+                <small class="text-muted">Columnas</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-green-dark">{{ info.especies|length }}</h3>
+                <small class="text-muted">Especies</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-green-dark">0</h3>
+                <small class="text-muted">Valores Nulos</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabla de datos -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-green-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-table"></i> Primeras 10 Filas del Dataset</h5>
+            </div>
+            <div class="card-body table-responsive">
+                {{ tabla_html | safe }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Gráfico y Tipos de Dato -->
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header bg-green-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-bar-chart"></i> Distribución de Especies</h5>
+            </div>
+            <div class="card-body text-center">
+                <img src="data:image/png;base64,{{ grafico_especies }}" class="img-fluid" alt="Distribución de especies">
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header bg-green-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-info-circle"></i> Tipos de Datos</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-sm">
+                    <thead>
+                        <tr><th>Columna</th><th>Tipo</th><th>Nulos</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for col in info.columnas %}
+                        <tr>
+                            <td>{{ col }}</td>
+                            <td><span class="badge bg-secondary">{{ info.tipos_datos[col] }}</span></td>
+                            <td>{{ info.valores_nulos[col] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Estadísticas Descriptivas -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-green-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-graph-up"></i> Estadísticas Descriptivas</h5>
+            </div>
+            <div class="card-body table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-green">
+                        <tr>
+                            <th>Estadística</th>
+                            {% for col in estadisticas %}
+                            <th>{{ col }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for stat in ['count', 'mean', 'std', 'min', '25%', '50%', '75%', 'max'] %}
+                        <tr>
+                            <td class="fw-bold">{{ stat }}</td>
+                            {% for col in estadisticas %}
+                            <td>{{ "%.4f"|format(estadisticas[col][stat]) if estadisticas[col][stat] is number else estadisticas[col][stat] }}</td>
+                            {% endfor %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

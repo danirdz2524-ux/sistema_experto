@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12 text-center">
+        <h1 class="display-5 fw-bold text-green-dark">
+            <i class="bi bi-flower1"></i> Sistema Experto para Clasificación de Iris
+        </h1>
+        <p class="lead text-muted">Clasificación inteligente utilizando Machine Learning y LLM</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="card card-hover h-100">
+            <div class="card-body text-center">
+                <div class="icon-circle bg-green-light mb-3">
+                    <i class="bi bi-search text-green-dark"></i>
+                </div>
+                <h5 class="card-title">Explorador de Datos</h5>
+                <p class="card-text">Visualiza y analiza el dataset Iris con estadísticas detalladas.</p>
+                <a href="/explorador" class="btn btn-primary">
+                    <i class="bi bi-arrow-right"></i> Explorar
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card card-hover h-100">
+            <div class="card-body text-center">
+                <div class="icon-circle bg-blue-light mb-3">
+                    <i class="bi bi-cpu text-blue"></i>
+                </div>
+                <h5 class="card-title">Entrenamiento</h5>
+                <p class="card-text">Entrena modelos ID3 y KNN con diferentes configuraciones.</p>
+                <a href="/entrenamiento" class="btn btn-primary">
+                    <i class="bi bi-arrow-right"></i> Entrenar
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card card-hover h-100">
+            <div class="card-body text-center">
+                <div class="icon-circle bg-orange-light mb-3">
+                    <i class="bi bi-tags text-orange"></i>
+                </div>
+                <h5 class="card-title">Clasificación</h5>
+                <p class="card-text">Clasifica nuevas muestras de Iris con explicación del LLM.</p>
+                <a href="/clasificacion" class="btn btn-primary">
+                    <i class="bi bi-arrow-right"></i> Clasificar
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card card-hover h-100">
+            <div class="card-body text-center">
+                <div class="icon-circle bg-purple-light mb-3">
+                    <i class="bi bi-diagram-3 text-purple"></i>
+                </div>
+                <h5 class="card-title">Clustering</h5>
+                <p class="card-text">Descubre patrones con K-Means y visualización PCA.</p>
+                <a href="/clustering" class="btn btn-primary">
+                    <i class="bi bi-arrow-right"></i> Analizar
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title"><i class="bi bi-info-circle"></i> Acerca del Proyecto</h4>
+                <p>
+                    Este sistema experto utiliza algoritmos de Machine Learning (ID3, KNN, K-Means) para
+                    clasificar especies de la planta Iris (setosa, versicolor, virginica) basándose en
+                    sus características morfológicas. Additionally, integra un LLM (Groq) para generar
+                    explicaciones profesionales de cada clasificación.
+                </p>
+                <div class="row mt-3">
+                    <div class="col-md-4">
+                        <h6><i class="bi bi-check-circle text-success"></i> Modelos Supervisados</h6>
+                        <ul class="small">
+                            <li>ID3 - Árbol de Decisión (entropía)</li>
+                            <li>KNN - K-Vecinos Más Cercanos</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6><i class="bi bi-check-circle text-success"></i> Aprendizaje No Supervisado</h6>
+                        <ul class="small">
+                            <li>K-Means Clustering</li>
+                            <li>Análisis de Componentes Principales (PCA)</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6><i class="bi bi-check-circle text-success"></i> Integración LLM</h6>
+                        <ul class="small">
+                            <li>Explicaciones con Groq API</li>
+                            <li>Análisis de características</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

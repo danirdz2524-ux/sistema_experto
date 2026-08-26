@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold text-green-dark"><i class="bi bi-diagram-3"></i> Clustering con K-Means</h2>
+        <p class="text-muted">Análisis de agrupamiento no supervisado y reducción de dimensionalidad con PCA</p>
+    </div>
+</div>
+
+<!-- Resultados principales -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h2 class="text-green-dark fw-bold">{{ resultados.k_optimo }}</h2>
+                <small class="text-muted">Número Óptimo de Clusters (k)</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-primary fw-bold">{{ "%.2f"|format(resultados.wcss[resultados.k_optimo - 1]) }}</h3>
+                <small class="text-muted">WCSS con k óptimo</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h3 class="text-success fw-bold">3</h3>
+                <small class="text-muted">Variables Originales</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Método del Codo -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-green-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-graph-down"></i> Método del Codo (WCSS)</h5>
+            </div>
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-8 text-center">
+                        <img src="data:image/png;base64,{{ resultados.codo_img }}" class="img-fluid" alt="Método del codo">
+                    </div>
+                    <div class="col-md-4">
+                        <h6 class="text-green-dark">¿Cómo funciona?</h6>
+                        <p class="small">
+                            El método del codo evalúa la inercia (WCSS) para diferentes valores de k.
+                            El k óptimo se encuentra en el punto donde la reducción de WCSS disminuye
+                            significativamente, formando un "codo" en la gráfica.
+                        </p>
+                        <div class="alert alert-info small">
+                            <strong>k óptimo = {{ resultados.k_optimo }}</strong><br>
+                            WCSS = {{ "%.2f"|format(resultados.wcss[resultados.k_optimo - 1]) }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PCA y Distribución -->
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header bg-green-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-shuffle"></i> Proyección PCA 2D</h5>
+            </div>
+            <div class="card-body text-center">
+                <img src="data:image/png;base64,{{ resultados.pca_img }}" class="img-fluid" alt="PCA 2D">
+                <p class="small text-muted mt-2">
+                    Los colores representan los clusters encontrados por K-Means.
+                    Las "X" rojas son los centroides de cada cluster.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header bg-green-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-bar-chart-steps"></i> Distribución Real vs Clusters</h5>
+            </div>
+            <div class="card-body text-center">
+                <img src="data:image/png;base64,{{ resultados.dist_img }}" class="img-fluid" alt="Distribución">
+                <p class="small text-muted mt-2">
+                    Comparación entre las especies reales y los clusters encontrados por K-Means.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabla de WCSS -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-green-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-table"></i> Valores WCSS por k</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-striped table-hover">
+                    <thead class="table-green">
+                        <tr>
+                            <th>k</th>
+                            {% for k in range(1, 11) %}
+                            <th class="{{ 'table-success fw-bold' if k == resultados.k_optimo else '' }}">{{ k }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold">WCSS</td>
+                            {% for w in resultados.wcss %}
+                            <td class="{{ 'table-success fw-bold' if loop.index == resultados.k_optimo else '' }}">
+                                {{ "%.2f"|format(w) }}
+                            </td>
+                            {% endfor %}
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold text-green-dark"><i class="bi bi-robot"></i> Explicación con LLM</h2>
+        <p class="text-muted">Análisis y justificación profesional de clasificaciones usando Groq</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header bg-green-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-chat-dots"></i> Configurar Explicación</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">
+                    Utiliza el formulario de <a href="/clasificacion">Clasificación</a> para obtener
+                    una explicación detallada del LLM (Groq) sobre cada predicción realizada.
+                </p>
+                <div class="alert alert-info">
+                    <h6><i class="bi bi-info-circle"></i> ¿Cómo funciona?</h6>
+                    <ol class="mb-0 small">
+                        <li>Ingresa las características de una planta Iris</li>
+                        <li>Selecciona el modelo (ID3 o KNN)</li>
+                        <li>El sistema clasifica la planta</li>
+                        <li>El LLM genera una explicación profesional incluyendo:
+                            <ul>
+                                <li>Análisis de las características</li>
+                                <li>Comparación con rangos típicos</li>
+                                <li>Diferencias con otras especies</li>
+                                <li>Posibles anomalías</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+                <a href="/clasificacion" class="btn btn-primary">
+                    <i class="bi bi-arrow-left"></i> Ir a Clasificación
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

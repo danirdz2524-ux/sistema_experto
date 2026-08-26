@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold text-green-dark"><i class="bi bi-tags"></i> Clasificación de Iris</h2>
+        <p class="text-muted">Ingresa las características morfológicas para clasificar una planta del género Iris</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Formulario de entrada -->
+    <div class="col-lg-5 col-md-6">
+        <div class="card">
+            <div class="card-header" style="background-color: #2E7D32; color: white;">
+                <h5 class="mb-0"><i class="bi bi-pencil-square"></i> Características de la Planta</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/clasificacion" id="clasificacionForm">
+                    <fieldset>
+                        <legend class="fs-6 fw-bold mb-3" style="color: #1B5E20; border-bottom: 2px solid #4CAF50; padding-bottom: 8px;">
+                            <i class="bi bi-rulers"></i> Medidas en centímetros
+                        </legend>
+
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <label class="form-label fw-bold">Sepal Length</label>
+                                <div class="input-group">
+                                    <input type="number" step="0.01" name="sepal_length" class="form-control"
+                                           value="{{ datos.sepal_length if datos else '' }}" required min="0" max="10"
+                                           placeholder="5.1">
+                                    <span class="input-group-text">cm</span>
+                                </div>
+                                <small class="text-muted">Rango: 4.3 - 7.9</small>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label fw-bold">Sepal Width</label>
+                                <div class="input-group">
+                                    <input type="number" step="0.01" name="sepal_width" class="form-control"
+                                           value="{{ datos.sepal_width if datos else '' }}" required min="0" max="10"
+                                           placeholder="3.5">
+                                    <span class="input-group-text">cm</span>
+                                </div>
+                                <small class="text-muted">Rango: 2.0 - 4.4</small>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label fw-bold">Petal Length</label>
+                                <div class="input-group">
+                                    <input type="number" step="0.01" name="petal_length" class="form-control"
+                                           value="{{ datos.petal_length if datos else '' }}" required min="0" max="10"
+                                           placeholder="1.4">
+                                    <span class="input-group-text">cm</span>
+                                </div>
+                                <small class="text-muted">Rango: 1.0 - 6.9</small>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label fw-bold">Petal Width</label>
+                                <div class="input-group">
+                                    <input type="number" step="0.01" name="petal_width" class="form-control"
+                                           value="{{ datos.petal_width if datos else '' }}" required min="0" max="10"
+                                           placeholder="0.2">
+                                    <span class="input-group-text">cm</span>
+                                </div>
+                                <small class="text-muted">Rango: 0.1 - 2.5</small>
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <label class="form-label fw-bold">Modelo de Clasificación</label>
+                            <select name="modelo" class="form-select">
+                                <option value="ID3" {{ 'selected' if datos and datos.modelo == 'ID3' else '' }}>ID3 - Árbol de Decisión</option>
+                                <option value="KNN" {{ 'selected' if datos and datos.modelo == 'KNN' else '' }}>KNN - K-Vecinos</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100 mt-4">
+                            <i class="bi bi-lightning-charge-fill"></i> Clasificar Planta
+                        </button>
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+
+        <!-- Ejemplos de prueba -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="bi bi-lightbulb"></i> Ejemplos de Prueba</h6>
+            </div>
+            <div class="card-body">
+                <div class="row g-2">
+                    <div class="col-12">
+                        <small class="d-flex align-items-center">
+                            <span class="badge-setosa me-2">Setosa</span>
+                            PL=1.4, PW=0.2, SL=5.1, SW=3.5
+                        </small>
+                    </div>
+                    <div class="col-12">
+                        <small class="d-flex align-items-center">
+                            <span class="badge-versicolor me-2">Versicolor</span>
+                            PL=3.05, PW=1.02, SL=2.00, SW=3.4
+                        </small>
+                    </div>
+                    <div class="col-12">
+                        <small class="d-flex align-items-center">
+                            <span class="badge-virginica me-2">Virginica</span>
+                            PL=5.8, PW=2.1, SL=6.7, SW=3.2
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resultados -->
+    <div class="col-lg-7 col-md-6">
+        {% if clase %}
+        <!-- CLASE PREDICHA -->
+        <div class="card mb-4 species-card">
+            <div class="card-body">
+                <div class="text-center mb-3">
+                    <small class="text-muted text-uppercase fw-bold letter-spacing">Clase Predicha</small>
+                    <h1 class="species-name
+                        {% if clase == 'setosa' %}species-setosa
+                        {% elif clase == 'versicolor' %}species-versicolor
+                        {% else %}species-virginica{% endif %} mb-2">
+                        {{ clase|capitalize }}
+                    </h1>
+                    <span class="species-badge
+                        {% if clase == 'setosa' %}badge-setosa
+                        {% elif clase == 'versicolor' %}badge-versicolor
+                        {% else %}badge-virginica{% endif %}">
+                        Iris {{ clase|capitalize }}
+                    </span>
+                </div>
+
+                <div class="row text-center mt-4">
+                    <div class="col-6">
+                        <div class="result-box">
+                            <small class="text-muted d-block">Modelo</small>
+                            <strong style="color: #1B5E20;">{{ datos.modelo }}</strong>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="result-box">
+                            <small class="text-muted d-block">Certeza</small>
+                            <strong class="confidence-value">{{ "%.2f"|format(confianza) }}%</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra de confianza -->
+                <div class="mt-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <small class="fw-bold">Nivel de Confianza</small>
+                        <small class="fw-bold">{{ "%.2f"|format(confianza) }}%</small>
+                    </div>
+                    <div class="progress confidence-bar" style="height: 12px;">
+                        <div class="progress-bar
+                            {% if clase == 'setosa' %}bg-success
+                            {% elif clase == 'versicolor' %}bg-primary
+                            {% else %}bg-warning{% endif %}"
+                            role="progressbar"
+                            style="width: {{ confianza }}%"
+                            aria-valuenow="{{ confianza }}" aria-valuemin="0" aria-valuemax="100">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Características ingresadas -->
+                <div class="mt-3 pt-3 border-top">
+                    <small class="fw-bold text-muted">Características ingresadas:</small>
+                    <div class="row mt-2">
+                        <div class="col-6"><small>SL: <strong>{{ datos.sepal_length }} cm</strong></small></div>
+                        <div class="col-6"><small>SW: <strong>{{ datos.sepal_width }} cm</strong></small></div>
+                        <div class="col-6"><small>PL: <strong>{{ datos.petal_length }} cm</strong></small></div>
+                        <div class="col-6"><small>PW: <strong>{{ datos.petal_width }} cm</strong></small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRAZABILIDAD (solo ID3) -->
+        {% if reglas %}
+        <div class="card mb-4 trace-card">
+            <div class="card-header" style="background-color: #FF9800; color: white;">
+                <h6 class="mb-0"><i class="bi bi-diagram-2"></i> Trazabilidad - Reglas de Decisión</h6>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small mb-3">
+                    Ruta de decisión seguida por el árbol ID3 para llegar a la clasificación:
+                </p>
+                <div class="trace-block">
+                    <pre class="mb-0"><code>{{ reglas }}</code></pre>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Tarjeta de Explicabilidad -->
+        <div class="card explanation-card mb-4">
+            <div class="card-header" style="background: linear-gradient(135deg, #2E7D32, #4CAF50); color: white;">
+                <h4 class="mb-0"><i class="bi bi-robot"></i> EXPLICABILIDAD</h4>
+            </div>
+            <div class="card-body">
+                <h5 class="section-title">Dictamen Botánico del Sistema Experto</h5>
+                <p class="text-muted" style="font-size: 0.95rem;">
+                    <i class="bi bi-info-circle"></i> Justificación profesional generada por el LLM de Groq
+                </p>
+
+                <hr>
+
+                <!-- Contenido de la explicación con estilos aplicados -->
+                <div class="explanation-content" style="max-height: 600px; overflow-y: auto; padding-right: 15px;">
+                    {{ explicacion | safe }}
+                </div>
+
+                <hr class="my-4">
+
+                <!-- Sección de Certeza y Modelo -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="section-title" style="font-size: 1rem;">
+                            <i class="bi bi-speedometer2"></i> Nivel de Certeza
+                        </h5>
+                        <div class="d-flex align-items-center mt-3">
+                            <div class="progress flex-grow-1 me-3 confidence-bar" style="height: 20px;">
+                                <div class="progress-bar bg-success" role="progressbar"
+                                    style="width: {{ confianza }}%"
+                                    aria-valuenow="{{ confianza }}" aria-valuemin="0" aria-valuemax="100">
+                                </div>
+                            </div>
+                            <span class="confidence-badge">{{ "%.2f"|format(confianza) }}%</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="section-title" style="font-size: 1rem;">
+                            <i class="bi bi-gear"></i> Detalles del Modelo
+                        </h5>
+                        <ul class="list-unstyled mt-3">
+                            <li class="mb-2"><i class="bi bi-check-circle text-success"></i> Algoritmo: <strong>{{ datos.modelo }}</strong></li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success"></i> Especie: <strong>{{ clase|capitalize }}</strong></li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success"></i> Confianza: <strong>{{ "%.2f"|format(confianza) }}%</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+        <!-- Estado vacío -->
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-flower2 display-1 text-muted"></i>
+                <h4 class="mt-3 text-muted">Ingresa las características</h4>
+                <p class="text-muted">Completa el formulario para clasificar una planta Iris.</p>
+                <p class="text-muted small">
+                    <i class="bi bi-info-circle"></i>
+                    Los campos son las medidas morfológicas de los sépalos y pétalos en centímetros.
+                </p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
